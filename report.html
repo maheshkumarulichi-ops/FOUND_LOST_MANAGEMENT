@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Report item · Smart Campus Lost &amp; Found</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css"></head><body>
+<nav class="top" id="nav"></nav>
+<main>
+<h1>Report an item</h1><p class="sub">Clear details and a photo help the right person find it.</p>
+<form class="glass" id="f" style="max-width:640px">
+<label for="kind">I have</label><select id="kind"><option value="lost">Lost something</option><option value="found">Found something</option></select>
+<label for="title">Item name</label><input id="title" required placeholder="Black water bottle">
+<div class="row"><div><label for="category">Category</label><select id="category"><option>ID card</option><option>Wallet</option><option>Book</option><option>Keys</option><option>Mobile phone</option><option>Bottle</option><option>Bag</option><option>Other</option></select></div>
+<div><label for="colour">Colour</label><input id="colour"></div><div><label for="brand">Brand</label><input id="brand"></div></div>
+<label for="location">Where? (building, room, area)</label><input id="location">
+<label for="description">Description</label><textarea id="description" placeholder="Marks, stickers, contents. For found items, keep one detail private to verify the owner."></textarea>
+<label for="image">Photograph (PNG, JPG, WEBP, max 5 MB)</label><input id="image" type="file" accept="image/*">
+<p class="msg" id="msg" role="alert"></p><button class="btn" type="submit">Submit report</button></form>
+</main>
+<script src="/js/api.js"></script><script src="/js/auth.js"></script><script src="/js/report.js"></script>
+</body></html>

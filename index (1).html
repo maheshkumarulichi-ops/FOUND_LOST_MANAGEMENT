@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart Campus Lost & Found</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css"></head><body>
+<main class="auth">
+ <h1>Lost something? Find it smarter.</h1><p class="sub">Sign in with your campus account.</p>
+ <div class="glass">
+  <div class="tabs"><button class="btn sm" id="tLogin">Log in</button><button class="btn sm ghost" id="tReg">Create account</button></div>
+  <form id="f">
+   <div id="regOnly" hidden><label for="name">Full name</label><input id="name"><label for="roll">Roll number</label><input id="roll"></div>
+   <label for="email">Email</label><input id="email" type="email" required>
+   <label for="pw">Password</label><input id="pw" type="password" required minlength="6">
+   <p class="msg" id="msg" role="alert"></p>
+   <button class="btn" id="go" type="submit">Log in</button>
+  </form>
+ </div>
+</main>
+<script src="/js/api.js"></script>
+<script>
+let reg = false;
+const $ = (id) => document.getElementById(id);
+function mode(r){reg=r;$('regOnly').hidden=!r;$('go').textContent=r?'Create account':'Log in';
+ $('tLogin').className='btn sm'+(r?' ghost':'');$('tReg').className='btn sm'+(r?'':' ghost');$('msg').textContent='';}
+$('tLogin').onclick=()=>mode(false);$('tReg').onclick=()=>mode(true);
+$('f').onsubmit=async(e)=>{e.preventDefault();const m=$('msg');m.className='msg';
+ try{
+  if(reg){await API.post('/api/register',{name:$('name').value,roll_no:$('roll').value,email:$('email').value,password:$('pw').value});}
+  await API.post('/api/login',{email:$('email').value,password:$('pw').value});
+  location.href='/pages/dashboard.html';
+ }catch(err){m.className='msg err';m.textContent=err.message;}};
+</script></body></html>

@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard · Smart Campus Lost &amp; Found</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css"></head><body>
+<nav class="top" id="nav"></nav>
+<main>
+<h1 id="hi">Dashboard</h1><p class="sub">What is happening on campus right now.</p>
+<div class="stats"><div class="glass stat"><b id="sLost">0</b>Lost items open</div><div class="glass stat"><b id="sFound">0</b>Found items waiting</div><div class="glass stat"><b id="sRet">0</b>Returned to owners</div></div>
+<div class="row" style="margin-bottom:22px"><a class="btn" href="/pages/report.html?kind=lost" style="text-align:center">Report lost item</a><a class="btn ghost" href="/pages/report.html?kind=found" style="text-align:center">Report found item</a></div>
+<h2>Latest reports</h2><div class="grid" id="list"></div>
+</main>
+<script src="/js/api.js"></script><script src="/js/auth.js"></script><script src="/js/dashboard.js"></script>
+</body></html>
